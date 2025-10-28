@@ -24,7 +24,7 @@ Several factors can exacerbate the misalignment:
 To minimize or avoid misalignment issues, consider the following approaches:
 
 1.  **Utilize Iso-Parametric Input Curves:** If the input profiles and guide curves are already iso-parametric, the `ocp_gordon` algorithm will detect this and bypass the reparameterization step. In such cases, the generated Gordon surface will perfectly align with the input curves. For example, a network with only two profiles and two guides is inherently iso-parametric.
-2.  **Derive Adjacent Surfaces from Existing Edges:** Create the initial Gordon surface, and then use its edges as input for generating adjacent surfaces. If the adjacent surface is relatively simple (e.g., a Coons patch or another Gordon surface created with iso-parametric inputs), this method ensures a seamless connection without gaps.
+2.  **Derive Adjacent Surfaces from Existing Edges:** Create the initial Gordon surface, and then use its edges as input for generating adjacent surfaces. If the adjacent surface is relatively simple (e.g., a sweeping surface or another Gordon surface created with iso-parametric inputs), this method ensures a seamless connection without gaps.
 3.  **Employ Simpler Input Curves:** Opt for simpler input curves, such as basic non-rational B-splines, instead of complex geometries like circles, ellipses, or highly intricate projected curves.
 4.  **Adjust Sewing Tolerance:** When sewing adjacent surfaces, consider increasing the sewing tolerance in OpenCASCADE's `BRepBuilderAPI_Sewing()` function. The default tolerance is 1e-6. A slightly larger value might be acceptable if it does not negatively impact the visual quality of the design.
 
